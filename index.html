@@ -28,11 +28,11 @@ h2{font-size:clamp(30px,3.5vw,43px);margin:10px 0 16px}
 .intro{max-width:560px;font-size:17px;margin:16px 0 20px}
 /* 3D kniha: rozměry se řídí skutečným poměrem stran obálky. */
 .book-stage{display:flex;justify-content:center;align-items:center;perspective:1100px;padding:18px 38px 28px 15px;min-width:0}
-.book-3d{position:relative;display:inline-block;width:min(100%,300px);transform-style:preserve-3d;transform:rotateY(-13deg) rotateX(2deg);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s;filter:drop-shadow(20px 22px 15px #59415d35);will-change:transform;line-height:0}
-.book-3d:hover,.book-3d:focus-visible{transform:rotateY(-28deg) rotateX(5deg) translateY(-7px);filter:drop-shadow(28px 29px 19px #59415d40)}
+.book-3d{position:relative;display:inline-block;width:min(100%,300px);transform:perspective(2600px) rotateY(-14deg);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s;filter:drop-shadow(12px 16px 12px #59415d35);line-height:0;isolation:isolate}
+.book-3d:hover,.book-3d:focus-visible{transform:perspective(2600px) rotateY(-20deg) translateY(-4px);filter:drop-shadow(16px 20px 14px #59415d40)}
 .book{display:block;width:100%;height:auto;position:relative;z-index:2;border-radius:2px 4px 4px 2px;backface-visibility:hidden}
-.book-3d:before{content:"";position:absolute;z-index:0;top:3px;bottom:3px;left:100%;width:20px;background:repeating-linear-gradient(90deg,#d9d0ce 0px,#fffaf5 2px,#e6ded8 3px,#faf6ef 4px);transform:skewY(17deg);transform-origin:top left;border-right:3px solid #765284;border-radius:0 2px 3px 0;box-shadow:2px 2px 3px #46334e30}
-.book-3d:after{content:"";position:absolute;z-index:3;top:0;bottom:0;left:0;width:8px;background:linear-gradient(90deg,#4d315d66,transparent);border-radius:2px 0 0 2px;pointer-events:none}
+.book-3d:before{content:"";position:absolute;z-index:0;top:0;bottom:0;left:calc(100% - 1px);width:clamp(20px,3vw,34px);background:linear-gradient(90deg,transparent 65%,#765284 65%,#765284 100%);background:linear-gradient(90deg,transparent calc(100% - 4px),#765284 calc(100% - 4px)),repeating-linear-gradient(90deg,#ded6d0 0px,#fffaf5 2px,#e6ded8 3px,#faf6ef 4px);clip-path:polygon(0 0,100% 13px,100% calc(100% - 13px),0 100%);border-radius:0 4px 4px 0}
+.book-3d:after{content:"";position:absolute;z-index:3;top:0;bottom:0;left:0;width:10px;background:linear-gradient(90deg,#4d315d88,transparent);border-radius:3px 0 0 3px;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.book-3d{transition:none}}
 .section{padding:52px 24px}
 .center{text-align:center}
@@ -108,7 +108,7 @@ main>section:not([hidden]){flex:1}
 .home-slogan{max-width:560px;margin:26px 0 0;padding:0;text-align:left;font-family:Georgia,serif;font-style:italic;font-size:clamp(20px,2vw,25px);color:var(--ink)}
 @media(max-width:750px){.home-slogan{margin:22px auto 0;text-align:center}.home-slogan .slogan-end{display:block;white-space:nowrap}}
 .book-quote{font-style:italic}.book-quote span{display:block;font-size:.48em;font-style:normal;color:var(--purple);margin-top:10px}
-#kniha .static-cover{transition:none;transform:rotateY(-13deg) rotateX(2deg);filter:drop-shadow(20px 22px 15px #59415d35)}
+#kniha .static-cover{transition:none;transform:perspective(2600px) rotateY(-14deg);filter:drop-shadow(12px 16px 12px #59415d35)}
 @media(max-width:750px){#autorka .author-heading-start,#autorka .author-heading-end{display:block;white-space:nowrap;font-size:clamp(15px,5.7vw,25px)}}
 </style>
 </head>
